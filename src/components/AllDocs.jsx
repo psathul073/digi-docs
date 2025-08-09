@@ -25,7 +25,7 @@ const AllDocs = ({ searchTerm, setShowDocUpload, setDocumentId }) => {
     }, [inView, hasNextPage]);
 
     return (
-        <div className="h-full w-full flex flex-wrap justify-evenly gap-10 p-4">
+        <div className=" flex flex-wrap justify-evenly  gap-10 p-4 dark:bg-slate-900/50 bg-slate-50 rounded-b-xl ">
 
             {data.pages.map((page, i) => (
 
@@ -52,7 +52,7 @@ const AllDocs = ({ searchTerm, setShowDocUpload, setDocumentId }) => {
                 </React.Fragment>
             ))}
 
-            <div ref={ref} className="relative w-[350px] md:h-[308px] content-center text-center text-lg  dark:text-slate-50 animate-pulse">
+            <div ref={ref} className="relative w-[350px]  content-center text-center text-lg  dark:text-slate-50 animate-pulse">
                 {isFetchingNextPage && <p>Loading more...</p>}
                 {!hasNextPage && <p>No more documents !</p>}
             </div>

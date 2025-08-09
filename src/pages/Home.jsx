@@ -19,9 +19,9 @@ const Home = () => {
 
   return (
 
-    <section className="relative min-h-screen p-3.5 dark:bg-slate-950 bg-slate-200 ">
+    <section className="relative min-h-screen p-3.5 dark:bg-slate-950 bg-slate-200 overflow-y-auto scroll-smooth ">
 
-      <nav className="dark:bg-slate-900/50 bg-slate-50 w-full px-4 py-3 flex items-center justify-between rounded-t-xl text-orange-500">
+      <nav className="dark:bg-slate-900/50 bg-slate-50 w-full px-4 py-3 my-0.5 flex items-center justify-between rounded-t-xl text-orange-500">
         <h1 className="font-teko text-3xl inline-block " > <FileLock className="inline-block mb-1.5" /> Digi Docs</h1>
         <div>
           <button ref={searchBtnRef} className='pr-3 hover:scale-105 transition-transform duration-200 cursor-pointer' onClick={() => { setShowSearchBox(true) }}><Search /> </button>
@@ -30,9 +30,7 @@ const Home = () => {
       </nav>
 
       {/* Doc cards */}
-      <div className="dark:bg-slate-900/50 bg-slate-50 rounded-b-xl min-h-full overflow-y-auto scroll-smooth">
         <AllDocs searchTerm={searchTerm} setShowDocUpload={setShowDocUpload} setDocumentId={setDocumentId} />
-      </div>
 
       {/* Add docs */}
       <button ref={uploadBtnRef} onClick={() => { setShowDocUpload(true); setDocumentId(null) }} className="fixed bottom-15 right-15 max-sm:bottom-5 max-sm:right-5 bg-orange-500 text-slate-800 p-2 rounded-full shadow hover:rotate-90 transition-transform duration-300 z-10 cursor-pointer">

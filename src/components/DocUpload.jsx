@@ -20,7 +20,7 @@ const DocUpload = ({ setShowDocUpload, uploadBtnRef, documentId }) => {
         if (files.length && files.length === 2 && docName) {
 
             setLoading(true);
-            const allowedTypes = ['image/png', 'image/webp'];
+            const allowedTypes = ['image/png', 'image/webp', 'image/jpeg'];
             const invalidFiles = [...files].filter(f => !allowedTypes.includes(f.type));
 
             if (invalidFiles.length > 0) {
@@ -102,7 +102,7 @@ const DocUpload = ({ setShowDocUpload, uploadBtnRef, documentId }) => {
             <div className="flex flex-col gap-2 mt-5 mb-2.5">
                 <p>Front and Back Image <span className="text-red-500">*</span></p>
                 <label htmlFor="docFile" className="bg-orange-500/10 text-orange-500 p-2 border border-dashed rounded-md flex justify-center items-center cursor-pointer"><Upload /></label>
-                <input onChange={(e) => setFiles(e.target.files)} className="hidden" type="file" accept="image/png, image/svg, image/webp" multiple id="docFile" />
+                <input onChange={(e) => setFiles(e.target.files)} className="hidden" type="file" accept="image/png, image/jpeg, image/webp" multiple id="docFile" />
             </div>
 
             {/* File name showing */}

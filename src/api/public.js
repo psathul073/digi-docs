@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Default axios config.
 const API = axios.create({
-    baseURL: import.meta.env.VITE_BACKEND_API_URL,
+    baseURL: import.meta.env.VITE_BACKEND_API_URL || "http://localhost:5000",
     headers: { "Content-Type": "multipart/form-data" },
     withCredentials: true, // Allow cookies & sessions to be sent.
 });

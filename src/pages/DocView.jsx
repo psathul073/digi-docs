@@ -9,7 +9,7 @@ const DocView = () => {
 
     const { docId } = useParams()
     const { data, isLoading } = useFetchDocURLs(docId);
-    const url = import.meta.env.VITE_FRONTEND_URL + `/doc-view/${encodeURIComponent(docId)}`;
+    const url = import.meta.env.VITE_FRONTEND_URL || 'http://localhost:5173' + `/doc-view/${encodeURIComponent(docId)}`;
 
     const handleCopy = async () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
